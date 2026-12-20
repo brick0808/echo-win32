@@ -11,7 +11,8 @@ permissions:
 
 jobs:
   windows:
-    runs-on: windows-latest
+    # Visual Studio 2022 (v143) 生成器：windows-latest 当前指向 VS 2026 镜像，显式固定 windows-2022
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
