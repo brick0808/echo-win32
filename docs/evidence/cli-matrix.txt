@@ -1,0 +1,10 @@
+PASS polish: exit 0 + stdout is result only
+PASS polish: no history created
+PASS polish --translate: english output
+PASS replay --no-polish: raw transcript
+PASS replay --save-history: wrote history + pending wav
+PASS replay default isolation: history untouched
+PASS polish failure: exit 1, stdout empty
+PASS polish failure: no key leak
+
+SUMMARY: 8/8 passed

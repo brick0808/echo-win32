@@ -1,0 +1,62 @@
+{
+  "exe": "D:\\Work\\demo\\echo-win32\\build\\Release\\echo-win32.exe",
+  "exeBytes": 1200128,
+  "exeMiB": 1.14,
+  "samples": [
+    {
+      "phase": "startup_hidden",
+      "workingSetMB": 13.45,
+      "privateMB": 2.17,
+      "threads": 8,
+      "handles": 184,
+      "gpuSharedMB": 0,
+      "gpuDedicatedMB": 0,
+      "gpuCounterPresent": false
+    },
+    {
+      "phase": "recording",
+      "workingSetMB": 25.01,
+      "privateMB": 8.19,
+      "threads": 16,
+      "handles": 250,
+      "gpuSharedMB": 0,
+      "gpuDedicatedMB": 0,
+      "gpuCounterPresent": true
+    },
+    {
+      "phase": "after_stop_toast",
+      "workingSetMB": 21.61,
+      "privateMB": 5.26,
+      "threads": 15,
+      "handles": 216,
+      "gpuSharedMB": 0,
+      "gpuDedicatedMB": 0,
+      "gpuCounterPresent": true
+    },
+    {
+      "phase": "after_hide_idle",
+      "workingSetMB": 21.23,
+      "privateMB": 4.25,
+      "threads": 15,
+      "handles": 216,
+      "gpuSharedMB": 0,
+      "gpuDedicatedMB": 0,
+      "gpuCounterPresent": true
+    },
+    {
+      "phase": "after_hide_idle_15s",
+      "workingSetMB": 21.27,
+      "privateMB": 4.18,
+      "threads": 15,
+      "handles": 216,
+      "gpuSharedMB": 0,
+      "gpuDedicatedMB": 0,
+      "gpuCounterPresent": true
+    }
+  ],
+  "gpuProcessCounterRows": 0,
+  "dataDir": "%TEMP%\\echo-win32-measure-b1dd9e94a8c241698bc8e3ec2b0d8cc1",
+  "timestamp": "2026-12-20T18:33:59.0671380+08:00",
+  "coldStartToReadyPollMs": 101,
+  "exitCode": 0
+}

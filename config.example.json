@@ -1,0 +1,53 @@
+{
+  "asr": {
+    "provider": "dashscope-realtime",
+    "endpoint": "wss://dashscope.aliyuncs.com/api-ws/v1/realtime?model=qwen3-asr-flash-realtime",
+    "model": "qwen3-asr-flash-realtime",
+    "apiKey": "",
+    "apiKeyEnv": "DASHSCOPE_API_KEY",
+    "vadThreshold": 0.2,
+    "vadSilenceMs": 800
+  },
+  "llm": {
+    "enabled": true,
+    "baseUrl": "https://ollama.com/v1",
+    "model": "deepseek-v4.1-flash",
+    "headers": {
+      "User-Agent": "echo-win/{version}",
+      "x-opencode-session": "{sessionId}"
+    },
+    "apiKey": "",
+    "apiKeyEnv": "OLLAMA_API_KEY",
+    "disableThinking": true,
+    "reasoningEffort": "none",
+    "temperature": 0.1,
+    "timeoutSeconds": 120,
+    "minCharsToPolish": 4,
+    "chunkPolishThresholdChars": 1800,
+    "chunkTargetChars": 850,
+    "maxConcurrentChunks": 3,
+    "sendActiveWindowContext": true
+  },
+  "hotkey": {
+    "key": "e",
+    "modifiers": [
+      "win",
+      "alt"
+    ]
+  },
+  "translateHotkey": {
+    "key": "e",
+    "modifiers": [
+      "win",
+      "shift"
+    ]
+  },
+  "vocabPath": "",
+  "historyLimit": 1000,
+  "keepAudioRecordings": 1000,
+  "pasteRestoreDelayMs": 300,
+  "clipboardRestoreMode": "strict",
+  "fallbackToRawOnPolishError": true,
+  "interactionSounds": false,
+  "muteBackgroundAudio": true
+}

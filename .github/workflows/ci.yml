@@ -1,0 +1,53 @@
+name: echo-win32-ci
+
+on:
+  push:
+    paths:
+      - 'echo-win32/**'
+  pull_request:
+    paths:
+      - 'echo-win32/**'
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: echo-win32
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Configure + build Release (static CRT)
+        shell: pwsh
+        run: |
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+          cmake --build build --config Release
+      - name: Unit tests (ctest)
+        shell: pwsh
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: E2E matrix against local fake ASR/LLM
+        shell: pwsh
+        run: python tests/e2e_matrix.py
+      - name: CLI matrix
+        shell: pwsh
+        run: python tests/cli_matrix.py
+      - name: Package + SHA256
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/package-release.ps1 -SkipBuild
+      - name: Packaged smoke (version / doctor / history)
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/smoke.ps1
+      - name: Dependency whitelist (system DLLs only)
+        shell: pwsh
+        run: |
+          $db = Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\*\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1 -ExpandProperty FullName
+          & $db /nologo /dependents build/Release/echo-win32.exe | Out-File deps.txt
+          $bad = Select-String -Path deps.txt -Pattern 'VCRUNTIME|MSVCP|rust|rune|webview|coreclr'
+          if ($bad) { throw "disallowed dependency: $bad" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: echo-win32-win-x64
+          path: echo-win32/dist/echo-win32-1.2.1-win-x64.zip

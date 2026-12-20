@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "source": "Echo v1.2.1 (Sources/EchoCore/Polisher.swift; labels from Polisher.swift and Vocab.swift)",
+  "algorithm": "sha256",
+  "files": [
+    {"path": "prompts/en_translate_system.txt", "sha256": "ac601b81697eae6cdc753a20535c332fa952079e2f5a4de0484e8abf93e40226"},
+    {"path": "prompts/vocab_mappings_header.txt", "sha256": "a32da0fcba246805bec01283cf69ddc822fee8974672bbeb0eb264f6b7e2cb16"},
+    {"path": "prompts/vocab_section_header.txt", "sha256": "52fc50538ca78baeb51b5465f486145d92d8ffaec8a0ee603d4b6a3270785c07"},
+    {"path": "prompts/vocab_terms_prefix.txt", "sha256": "e59b3c4f5ea7740defc716434c305a4e5a4623786dbd35ac6ef63df9a6d0ab20"},
+    {"path": "prompts/zh_polish_system.txt", "sha256": "90b4a1c2f00ed387b844d0f24d21ba336c6d1c6b170f7971ade467177f3cd311"}
+  ]
+}

@@ -1,0 +1,10 @@
+# Build outputs (generate locally; see scripts/package-release.ps1)
+/build/
+/dist/
+/.vs/
+CMakeUserPresets.json
+
+# Python / runtime artifacts
+__pycache__/
+*.pyc
+*.log

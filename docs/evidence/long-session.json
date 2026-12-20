@@ -1,0 +1,78 @@
+{
+  "seconds": 180,
+  "interval": 15,
+  "samples": [
+    {
+      "wsMB": 28.65,
+      "privateMB": 9.41,
+      "t": 0.0
+    },
+    {
+      "wsMB": 29.55,
+      "privateMB": 9.2,
+      "t": 15.0
+    },
+    {
+      "wsMB": 29.81,
+      "privateMB": 10.32,
+      "t": 30.0
+    },
+    {
+      "wsMB": 29.89,
+      "privateMB": 10.46,
+      "t": 45.0
+    },
+    {
+      "wsMB": 29.84,
+      "privateMB": 10.37,
+      "t": 60.0
+    },
+    {
+      "wsMB": 30.18,
+      "privateMB": 10.67,
+      "t": 75.0
+    },
+    {
+      "wsMB": 30.11,
+      "privateMB": 9.73,
+      "t": 90.0
+    },
+    {
+      "wsMB": 30.18,
+      "privateMB": 10.67,
+      "t": 105.0
+    },
+    {
+      "wsMB": 30.18,
+      "privateMB": 10.67,
+      "t": 120.0
+    },
+    {
+      "wsMB": 30.25,
+      "privateMB": 10.76,
+      "t": 135.0
+    },
+    {
+      "wsMB": 30.36,
+      "privateMB": 10.87,
+      "t": 150.0
+    },
+    {
+      "wsMB": 30.44,
+      "privateMB": 10.96,
+      "t": 165.0
+    },
+    {
+      "wsMB": 26.7,
+      "privateMB": 6.8,
+      "t": 183.0,
+      "phase": "after_stop"
+    }
+  ],
+  "peakWsMB": 30.44,
+  "peakPrivateMB": 10.96,
+  "exit": 0,
+  "historyStatus": "completed",
+  "durationSeconds": 180.4580847,
+  "rawTextLen": 14
+}

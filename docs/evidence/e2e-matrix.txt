@@ -1,0 +1,20 @@
+PASS polish: exit 0
+PASS polish: completed
+PASS polish: output
+PASS polish: migrated wav
+PASS translate: completed + mode
+PASS translate: english output
+PASS llm-fail: fallback text + warning
+PASS llm-fail: pending wav kept
+PASS llm-fail: status polish_failed
+PASS cancel: no history
+PASS cancel: no pending wav
+PASS long-text: multiple llm calls
+PASS long-text: joined output
+PASS reconnect: reconnected (asr_sessions>=2)
+PASS reconnect: transcript still completed
+PASS long-text-midfail: whole call fails + fallback raw
+PASS long-text-midfail: >1 llm calls attempted
+PASS no-llm: raw text output, no llm call
+
+SUMMARY: 18/18 passed

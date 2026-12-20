@@ -1,0 +1,24 @@
+fake: READY asr=55846 llm=55847
+send start
+send stop
+send quit
+exit 0 stdout  stderr 
+FILE config.json 1294
+FILE history\entries.jsonl 368
+FILE history\entries.jsonl.lock 0
+FILE logs\echo-20261220.log 214
+FILE recordings\ce2e1e49-81a7-4559-89a7-279571d1e274.wav 40364
+FILE vocab.txt 169
+--- LOG echo-20261220.log
+17:12:03 app.ready
+17:12:04 stdin.command len=5
+17:12:04 hotkey.esc_unavailable
+17:12:04 session.start mode=polish
+17:12:06 stdin.command len=4
+17:12:06 error msg=无法打开剪贴板
+17:12:10 stdin.command len=4
+
+--- HISTORY
+{"id":"ce2e1e49-81a7-4559-89a7-279571d1e274","createdAt":"2026-12-20T09:12:06Z","durationSeconds":1.9657242000000001,"rawText":"今天天气不错我们去公园散步吧","polishedText":"今天天气不错，我们去公园散步吧。","audioPath":"recordings/ce2e1e49-81a7-4559-89a7-279571d1e274.wav","polishLatencyMs":9,"status":"completed","outputMode":"polish"}
+
+DATA %TEMP%\echo-win32-e2e-872txgrf\data
