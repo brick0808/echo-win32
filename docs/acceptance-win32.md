@@ -55,7 +55,7 @@
 | GUI 端到端矩阵 `tests/e2e_matrix.py`（合成音频、假 ASR/LLM） | **18/18 通过**：中文整理、英文直译、LLM 失败回退原文并在 pending 保留 WAV、录音中取消不留历史、长稿多段并发合并、ASR 断线重连（`asr_sessions=2`）后仍完成、长稿某段失败整次失败并回退原文、LLM 关闭仅输出原文 | `docs/evidence/e2e-matrix.txt` |
 | CLI 矩阵 `tests/cli_matrix.py` | **8/8 通过**：`polish` 成功仅输出结果且不写历史、`--translate` 英文输出、`replay --fast --no-polish` 输出原文、`--save-history` 写历史+pending WAV、默认回放不污染历史、失败退出 1 且 stderr 无 Key | `docs/evidence/cli-matrix.txt` |
 | 双向数据读取 | Rust `echo-cli.exe history` 读出原生版写入的 `entries.jsonl`（2026-12-20T09:20:17Z 条目）；原生 `echo-win32-cli.exe history` 读出 Rust 版 `docs/evidence/soak-run/entries.jsonl` 两条记录 | 见下方命令 |
-| 实机截图 | 合成录音时用 PIL `ImageGrab` 抓屏：胶囊位于 2560×1440（125%）主屏底部居中，深色圆角胶囊、红点、15 柱声波、等宽计时 `00:55`、取消圆按钮可见；截图时浏览器为前台且胶囊未遮挡输入（未验证焦点/点击穿透本身） | `docs/evidence/capsule-live.png`、`docs/evidence/capsule-crop.png` |
+| 实机截图（隐私裁剪版，见文末“隐私修复”） | 纯白背景隔离抓图（`tests\capture_capsule.py`）：胶囊位于 2560×1440（125%）主屏底部居中，只截取胶囊本体 + 24 px 白边（中文 423×127、EN/Toast 483×127）；深色圆角胶囊、红点、滚动心电仪式波形、等宽计时、取消圆按钮可见；不含桌面/浏览器/任务栏内容（未验证焦点/点击穿透本身） | `docs/evidence/capsule-live.png`、`docs/evidence/capsule-crop.png` |
 | 长会话（合成，180 s） | Working Set 28.65 → 30.44 MB 峰值（private 9.41 → 10.96 MB）；时长 180.46 s、history `completed`、退出 0；未做 15 分钟/1 小时挂机 | `docs/evidence/long-session.json`、`long-session.txt` |
 | 打包后 exe 基础听写 | 用解压包内 `echo-win32.exe` 跑 `tests/e2e_smoke.py`（`ECHO_WIN32_EXE` 覆盖）：退出 0、history completed、WAV 迁入 `recordings/` | 见下方命令 |
 | 日志脱敏抽查 | 抽查 3 个 e2e 日志文件：只含 `app.ready`/`stdin.command len=`/`session.start mode=` 等事件；未出现测试 Key、口述原文、译文、窗口标题 | 0 命中 |
@@ -125,3 +125,12 @@ $env:ECHO_WIN32_EXE = '<解压目录>\echo-win32.exe'; python tests\e2e_smoke.py
 - 最终构建资源：exe 1,200,640 B（约 1.15 MiB）；此前一轮实测启动隐藏 13.45 MB、录音+胶囊 25.01 MB、隐藏后 21.23–21.27 MB、GPU 0/0、冷启动 101 ms。
 - GitHub Actions CI（`.github/workflows/ci.yml`，`windows-2022` / VS 2022 v143）：已实际运行并全绿——构建 Release、ctest（20 case/155 断言）、e2e 矩阵 18/18、CLI 矩阵 8/8、打包+SHA256、解压包冒烟、依赖白名单（仅系统 DLL）、artifact 上传 `echo-win32-win-x64`（run 50622258416，2026-12-20 20:04）。
 - 保留的已知限制：未签名/无安装器与自动更新；隐藏后工作集约 21.2 MB 略高于 ≤20 MiB 目标（已确认接受）；ASR 重连不重发“已发出但服务端未确认”分片；配置热重载需托盘菜单手动触发；剪贴板恢复在无法完整备份时按模式降级为只复制；无剪贴板专用 STA 线程/看门狗。
+
+## 隐私修复（2026-12-20 21:40）：证据截图重拍、裁剪，清除个人桌面与透出文字
+
+- **检查发现**：`docs/evidence/` 中 4 张 2560×1440 全屏截图（`capsule-live.png`、`capsule-live-muted.png`、`capsule-live-en.png`、`capsule-toast.png`）包含浏览器标签/书签、对话与工作区列表、文档内容、任务栏等个人桌面信息；早期 800×210 的 `*-band.png`、`capsule-crop.png` 也带入页面文字与任务栏图标。另外胶囊底色 alpha≈0.97，原全屏截图里底层文字会以约 3% 透出在胶囊内部（直接裁剪仍会留有残影）。
+- **修复**：重写 `tests/capture_capsule.py` 为隐私安全抓图——按与 `ui.cpp::position_and_show` 相同的 DPI/工作区算法，在胶囊画布位置临时放一个纯白无边框置顶背景（Tk，仅覆盖画布 + 28 px 边距）；合成录音（中文 / `--mute` / `--mode start-en` / `--toast` 停止后 Toast）过程中只截取该背景区域，再自动探测深色胶囊外接框并裁剪为「胶囊本体 + 24 px 白边」。输出为纯白底，不可能带入桌面、浏览器或底层透出文字。
+- **重拍结果**（125% 物理像素）：`capsule-live.png`（中文滚动心电波形，423×127）、`capsule-live-muted.png`（`muteBackgroundAudio=true`，423×127）、`capsule-live-en.png`（EN 徽标，483×127）、`capsule-toast.png`（居中「已复制，请按 Ctrl+V」，483×127）；`*-band.png` 与 `capsule-crop.png` 均为对应裁剪图的别名副本（保持文档引用兼容，原 800×210 带桌面/任务栏的版本已全部替换）。
+- **文本复核**：扫描仓库 67 个文本/源码/文档文件，无本机用户名（`55575`）、用户目录路径、邮箱或私有名称；`resource-measurement*.json/txt` 等此前已把临时目录路径脱敏为 `%TEMP%`。
+- **Git 历史清理**：旧截图已进入此前公开提交，故重写全部提交（`git filter-branch --tree-filter` 将每个提交中的 `docs/evidence/*.png` 替换为裁剪后的版本）并 force-push `main` 与 `v1.2.1` 标签；清理 reflog/旧对象后验证旧提交截图 URL 返回 404，旧 blob 不再可达。`echo-win/` 仓库仍未改动。
+- **验证**：新抓图脚本 4 种状态均成功（退出 0）；单测 20 case / 155 断言、e2e 矩阵 18/18 通过；GitHub Actions CI（windows-2022）对重写后的 main 重新运行全绿（见下方/最新 run）。

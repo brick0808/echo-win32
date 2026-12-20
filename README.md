@@ -80,7 +80,7 @@ $cmake = '<BuildTools>\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cm
 
 - 单测（doctest，20 cases / 155 assertions）：`.\build\Release\echo_win32_tests.exe`（或 `ctest --test-dir build -C Release`）。
 - 本地假服务端到端（无需网络/真实 Key）：`python tests\e2e_matrix.py`（18 项：中文整理、英文直译、LLM 失败回退、录音取消、长稿并发合并、长稿中段失败整次回退、ASR 断线重连、LLM 关闭仅原文、历史/WAV 归位等）；`python tests\cli_matrix.py`（8 项：`polish`/`--translate`/`replay` 与隔离语义）；`python tests\e2e_smoke.py`。
-- 视觉回归：`python tests\capture_capsule.py [--mute] [--mode start-en]` 抓取胶囊截图到 `docs/evidence/`（需要 Pillow 与交互桌面）。
+- 视觉回归：`python tests\capture_capsule.py [--mute] [--mode start-en] [--toast]` 抓取胶囊截图到 `docs/evidence/`（纯白背景隔离，仅输出胶囊本体 + 白边，不含桌面内容；需要 Pillow、tkinter 与交互桌面）。
 - 稳定性与资源：`python tests\long_session.py --seconds 180`（合成音频长会话采样）、`scripts\measure-resources.ps1`（工作集/私有字节/GPU/冷启动）。
 - 打包与冒烟：`scripts\package-release.ps1` → `dist\echo-win32-1.2.1-win-x64.zip`（含 exe×2、README、LICENSE、第三方声明、用户文档、`SHA256SUMS.txt`；旁车 `.sha256`）；`scripts\smoke.ps1` 校验解压包 `--version` / `doctor` / `history`。
 - CI：`.github/workflows/ci.yml`（构建、ctest、e2e 矩阵、CLI 矩阵、打包、冒烟、依赖白名单）；已在 GitHub Actions（`windows-2022`）实际运行全绿。
