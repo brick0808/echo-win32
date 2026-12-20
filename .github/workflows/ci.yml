@@ -1,20 +1,17 @@
-name: echo-win32-ci
+name: ci
 
 on:
   push:
-    paths:
-      - 'echo-win32/**'
+    branches: [main]
   pull_request:
-    paths:
-      - 'echo-win32/**'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   windows:
     runs-on: windows-latest
-    defaults:
-      run:
-        working-directory: echo-win32
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,9 +42,11 @@ jobs:
         run: |
           $db = Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\*\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1 -ExpandProperty FullName
           & $db /nologo /dependents build/Release/echo-win32.exe | Out-File deps.txt
-          $bad = Select-String -Path deps.txt -Pattern 'VCRUNTIME|MSVCP|rust|rune|webview|coreclr'
+          $bad = Select-String -Path deps.txt -Pattern 'VCRUNTIME|MSVCP|webview|coreclr|rust|rune'
           if ($bad) { throw "disallowed dependency: $bad" }
       - uses: actions/upload-artifact@v4
         with:
           name: echo-win32-win-x64
-          path: echo-win32/dist/echo-win32-1.2.1-win-x64.zip
+          path: |
+            dist/echo-win32-1.2.1-win-x64.zip
+            dist/echo-win32-1.2.1-win-x64.zip.sha256
