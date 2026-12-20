@@ -41,8 +41,13 @@ jobs:
       - name: Dependency whitelist (system DLLs only)
         shell: pwsh
         run: |
-          $db = Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\*\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1 -ExpandProperty FullName
+          # VS 2022 可能安装在 Program Files 或 Program Files (x86)（托管镜像为 Enterprise）
+          $roots = @("${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022", "${env:ProgramFiles}\Microsoft Visual Studio\2022")
+          $db = $null
+          foreach ($root in $roots) { if (Test-Path $root) { $db = Get-ChildItem $root -Recurse -Filter dumpbin.exe -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'Hostx64\\x64' } | Select-Object -First 1 -ExpandProperty FullName; if ($db) { break } } }
+          if (-not $db) { throw 'dumpbin.exe not found under Visual Studio 2022' }
           & $db /nologo /dependents build/Release/echo-win32.exe | Out-File deps.txt
+          Get-Content deps.txt | Select-Object -First 40
           $bad = Select-String -Path deps.txt -Pattern 'VCRUNTIME|MSVCP|webview|coreclr|rust|rune'
           if ($bad) { throw "disallowed dependency: $bad" }
       - uses: actions/upload-artifact@v4
