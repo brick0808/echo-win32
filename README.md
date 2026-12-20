@@ -83,7 +83,7 @@ $cmake = '<BuildTools>\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cm
 - 视觉回归：`python tests\capture_capsule.py [--mute] [--mode start-en]` 抓取胶囊截图到 `docs/evidence/`（需要 Pillow 与交互桌面）。
 - 稳定性与资源：`python tests\long_session.py --seconds 180`（合成音频长会话采样）、`scripts\measure-resources.ps1`（工作集/私有字节/GPU/冷启动）。
 - 打包与冒烟：`scripts\package-release.ps1` → `dist\echo-win32-1.2.1-win-x64.zip`（含 exe×2、README、LICENSE、第三方声明、用户文档、`SHA256SUMS.txt`；旁车 `.sha256`）；`scripts\smoke.ps1` 校验解压包 `--version` / `doctor` / `history`。
-- CI：`.github/workflows/ci.yml`（构建、ctest、e2e 矩阵、CLI 矩阵、打包、冒烟、依赖白名单）。
+- CI：`.github/workflows/ci.yml`（构建、ctest、e2e 矩阵、CLI 矩阵、打包、冒烟、依赖白名单）；已在 GitHub Actions（`windows-2022`）实际运行全绿。
 
 完整验收记录（截图、资源复测、跨版本数据读取、日志脱敏抽查等）见 `docs/acceptance-win32.md` 与 `docs/evidence/`。
 

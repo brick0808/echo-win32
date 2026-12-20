@@ -123,4 +123,5 @@ $env:ECHO_WIN32_EXE = '<解压目录>\echo-win32.exe'; python tests\e2e_smoke.py
 - 用户完成人工最终验收，并确认**验证通过**（覆盖此前列出的真实环境验收项）。
 - OpenSpec 任务进度：`echo-win32` 对应变更 `win32-native-echo` 的 70 项任务已全部勾选完成；`openspec validate --strict` 通过。
 - 最终构建资源：exe 1,200,640 B（约 1.15 MiB）；此前一轮实测启动隐藏 13.45 MB、录音+胶囊 25.01 MB、隐藏后 21.23–21.27 MB、GPU 0/0、冷启动 101 ms。
+- GitHub Actions CI（`.github/workflows/ci.yml`，`windows-2022` / VS 2022 v143）：已实际运行并全绿——构建 Release、ctest（20 case/155 断言）、e2e 矩阵 18/18、CLI 矩阵 8/8、打包+SHA256、解压包冒烟、依赖白名单（仅系统 DLL）、artifact 上传 `echo-win32-win-x64`（run 50622258416，2026-12-20 20:04）。
 - 保留的已知限制：未签名/无安装器与自动更新；隐藏后工作集约 21.2 MB 略高于 ≤20 MiB 目标（已确认接受）；ASR 重连不重发“已发出但服务端未确认”分片；配置热重载需托盘菜单手动触发；剪贴板恢复在无法完整备份时按模式降级为只复制；无剪贴板专用 STA 线程/看门狗。
