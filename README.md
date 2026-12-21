@@ -1,5 +1,7 @@
 # Echo for Windows（原生 Win32 版 / `echo-win32`）
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 **Echo for Windows** 是一个常驻系统托盘的中文语音听写工具：按热键开始/停止录音，实时语音识别（ASR）转写，再由兼容 OpenAI 接口的 LLM 整理成通顺中文或直接输出英文译文；结果在条件允许时自动粘贴到原输入窗口，并在粘贴后恢复原剪贴板内容。录音期间，在鼠标所在显示器底部显示一个不抢焦点的胶囊浮层：随音量由右向左滚动的波形、模式标识、计时与取消按钮。
 
 本目录 `echo-win32/` 是**原生 Win32 实现**：C++20 + Win32 + Direct2D（软件渲染）+ DirectWrite + WIC + WASAPI + WinHTTP。单文件绿色运行：`echo-win32.exe` 约 1.1 MiB，静态 CRT（`/MT`），仅依赖系统 DLL；不依赖 .NET、WebView2、VC++ Redistributable 或其他运行时，也不使用 GPU 设备。
