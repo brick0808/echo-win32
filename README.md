@@ -116,7 +116,7 @@ $cmake = '<BuildTools>\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cm
 
 ## 许可
 
-MIT License，Copyright (c) 2026 Echo Windows contributors。第三方组件（yyjson、utf8proc、doctest）许可见 `THIRD_PARTY_NOTICES.md` 与 `third_party/*/LICENSE*`。
+本项目原创部分采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（source-available，非 OSI 开源许可），Copyright (c) 2026 Echo Windows contributors。第三方组件（yyjson、utf8proc、doctest）仍适用其原有许可证，详见 `THIRD_PARTY_NOTICES.md` 与 `third_party/*/LICENSE*`。
 
 ## 原版
 
